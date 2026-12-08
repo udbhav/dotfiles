@@ -111,3 +111,19 @@ export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 . "$HOME/.local/bin/env"
 
 # alias claude="/Users/udbhav/.claude/local/claude"
+
+# links for postgresql and openssl for building psycopg2 locally
+export LDFLAGS="-L/opt/homebrew/opt/openssl/lib -L/opt/homebrew/opt/postgresql/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/openssl/include -I/opt/homebrew/opt/postgresql/include"
+export PATH="/opt/homebrew/opt/postgresql/bin:$PATH"
+
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C /opt/homebrew/bin/terraform terraform
+
+alias promtool-cloud='promtool query instant --http.config.file ~/.prometheus-http-config.yaml $GRAFANA_PROMETHEUS_URL'
+
+
+# android studio
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin"
+export JAVA_HOME="$(/usr/libexec/java_home -v 17)"

@@ -127,3 +127,8 @@ alias promtool-cloud='promtool query instant --http.config.file ~/.prometheus-ht
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin"
 export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
+
+# tailscale CLI from the Mac app
+if [ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ]; then
+  alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+fi

@@ -163,7 +163,9 @@
 ;; Emacs to emit a real 24-bit color instead.
 (custom-theme-set-faces
  'nord
- '(default ((t (:foreground "#D8DEE9" :background "#010101")))))
+ '(default ((t (:foreground "#D8DEE9" :background "#010101"))))
+ ;; hidden org stars are drawn in the background color, so keep them matching
+ '(org-hide ((t (:foreground "#010101" :background "#010101")))))
 
 ;; remove menu and startup screen
 (setq inhibit-startup-screen t)
@@ -247,7 +249,10 @@
         ))
 
 ;; Make the indentation look nicer
-;;(add-hook 'org-mode-hook 'org-indent-mode)
+(setq org-startup-indented t)
+
+;; Open files showing all headings, with the body text folded
+(setq org-startup-folded 'content)
 
 ;; Shortcuts for storing links, viewing the agenda, and starting a capture
 (define-key global-map "\C-cl" 'org-store-link)
@@ -256,6 +261,13 @@
 
 ;; Wrap the lines in org mode so that things are easier to read
 (add-hook 'org-mode-hook 'visual-line-mode)
+
+;; Nicer looking stars, checkboxes, tags, dates and tables
+(setq org-hide-emphasis-markers t
+      org-ellipsis " …"
+      org-modern-star 'replace
+      org-modern-todo nil) ; keep the TODO colors defined above
+(global-org-modern-mode)
 
 (setq org-capture-templates
       '(
